@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Jaipur Mart — The Pink City Guide &amp; Artisanal Store</title>
+<meta name="description" content="Discover the Pink City. Curated Rajasthani crafts from Jaipur's historic bazaars alongside a complete guide to forts, viewpoints, and heritage stays.">
+<meta name="theme-color" content="#1e1014">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site-data.js" onerror="window.SITE_DATA={}"></script>
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div id="progress"></div>
+<div id="page-curtain" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-top">
+      <a class="brand" href="#/home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 21h18M5 21V11l7-7 7 7v10M9 21v-5a3 3 0 0 1 6 0v5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Jaipur Mart</strong>
+          <small>THE PINK CITY GUIDE</small>
+        </span>
+      </a>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">×</button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">DISCOVER</div>
+      <nav id="side-nav">
+        <a href="#/home" class="active"><span class="nav-ico">⊞</span> Overview</a>
+        <a href="#/places"><span class="nav-ico">🧭</span> Explore Jaipur</a>
+        <a href="#/shop"><span class="nav-ico">🛍</span> Shop crafts</a>
+        <a href="#/markets"><span class="nav-ico">🏛</span> Bazaar guide</a>
+        <a href="#/stay"><span class="nav-ico">🛏</span> Places to stay</a>
+      </nav>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">YOUR COLLECTION</div>
+      <button class="side-action" id="wish-btn">
+        <span><span class="nav-ico">♡</span> Wishlist</span>
+        <span class="side-count" id="wish-count">0</span>
+      </button>
+      <button class="side-action" id="cart-btn">
+        <span><span class="nav-ico">🛒</span> Cart</span>
+        <span class="side-count" id="cart-count">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-note">Est. 1727 · Rajputana Crafts</div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs">
+          <span class="muted">Jaipur Mart</span>
+          <span class="sep">›</span>
+          <strong id="crumb-title">Overview</strong>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="top-search">
+          <span class="s-ico">⌕</span>
+          <input id="global-q" placeholder="Search Jaipur..." autocomplete="off">
+          <kbd>/</kbd>
+          <div id="global-results"></div>
+        </div>
+        <button class="icon-btn magnetic" id="theme-btn" title="Switch Light / Dark Mode" aria-label="Toggle Theme">☼</button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW / FRONT PAGE -->
+    <main id="home" class="page">
+      <div class="page-intro reveal">
+        <div>
+          <div class="eyebrow">✦ THE PINK CITY, AT A GLANCE</div>
+          <h1 class="page-title">The Pink City Chronicle</h1>
+          <p class="page-sub">Find places to visit, crafts to bring home, and somewhere to stay.</p>
+        </div>
+        <div class="loc-chip">📍 Jaipur, Rajasthan</div>
+      </div>
+
+      <!-- HERO BANNER WITH DETAILED HAWA MAHAL ILLUSTRATION -->
+      <section class="hero-banner reveal">
+        <div class="hero-content">
+          <div class="hero-tag">— THE CITY EDIT</div>
+          <h2>
+            <span class="reveal-line"><span>Discover the</span></span>
+            <span class="reveal-line"><span><em>Pink City.</em></span></span>
+          </h2>
+          <p>From the windows of Hawa Mahal to the workshops of Amer Road, find your own way through Jaipur.</p>
+          <div class="hero-btns">
+            <a class="btn cream magnetic" href="#/places">Explore Jaipur →</a>
+            <a class="btn glass magnetic" href="#/shop">Shop crafts ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hawa-mahal-svg" viewBox="0 0 540 380" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde3b4" stop-opacity="0.95"/>
+                <stop offset="65%" stop-color="#eab676" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#eab676" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="palaceBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e59a84"/>
+                <stop offset="100%" stop-color="#b86454"/>
+              </linearGradient>
+              <linearGradient id="palaceDark" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9e4d42"/>
+                <stop offset="100%" stop-color="#6e2e2b"/>
+              </linearGradient>
+              <linearGradient id="archWindow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4d1d22"/>
+                <stop offset="100%" stop-color="#2b0f13"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Moon & Soft Halo -->
+            <circle cx="385" cy="128" r="118" fill="url(#moonGlow)" class="svg-moon-halo"/>
+            <circle cx="385" cy="128" r="78" fill="#f2c48d" opacity="0.88" class="svg-moon"/>
+
+            <!-- Twinkling Stars -->
+            <g fill="#fce6c4" class="svg-stars">
+              <path d="M135,52 L137,58 L143,60 L137,62 L135,68 L133,62 L127,60 L133,58 Z" opacity="0.85"/>
+              <path d="M475,44 L477,50 L483,52 L477,54 L475,60 L473,54 L467,52 L473,50 Z" opacity="0.85"/>
+              <circle cx="195" cy="40" r="1.8" opacity="0.7"/>
+              <circle cx="265" cy="72" r="2" opacity="0.7"/>
+              <circle cx="95" cy="112" r="1.6" opacity="0.6"/>
+              <circle cx="495" cy="115" r="2" opacity="0.7"/>
+              <circle cx="320" cy="36" r="1.5" opacity="0.6"/>
+            </g>
+
+            <!-- Distant Birds -->
+            <g stroke="#6e2e2b" stroke-width="1.6" fill="none" stroke-linecap="round" class="svg-birds">
+              <path d="M365,86 Q371,81 376,86 Q381,81 387,86"/>
+              <path d="M402,98 Q407,94 411,98 Q415,94 420,98"/>
+            </g>
+
+            <!-- Aravalli Hills Backdrop -->
+            <path d="M0,380 L0,245 Q110,185 230,235 T450,200 L540,220 L540,380 Z" fill="#5e2130" opacity="0.5"/>
+
+            <!-- HAWA MAHAL TIERED FACADE -->
+            <!-- Top Central Crown (5th Storey) -->
+            <path d="M292,135 Q325,95 358,135 L358,162 L292,162 Z" fill="url(#palaceBody)" stroke="#6e2e2b" stroke-width="1.2"/>
+            <path d="M325,96 L325,84" stroke="#f7d69e" stroke-width="2"/>
+            <circle cx="325" cy="96" r="3" fill="#f7d69e"/>
+            <path d="M312,158 L312,136 Q325,122 338,136 L338,158 Z" fill="url(#archWindow)"/>
+
+            <!-- 4th Storey Pavilions -->
+            <g fill="url(#palaceBody)" stroke="#6e2e2b" stroke-width="1.2">
+              <path d="M225,165 Q252,132 279,165 L279,198 L225,198 Z"/>
+              <rect x="279" y="160" width="92" height="38"/>
+              <path d="M371,165 Q398,132 425,165 L425,198 L371,198 Z"/>
+            </g>
+            <!-- 4th Storey Windows -->
+            <g fill="url(#archWindow)">
+              <path d="M242,194 L242,174 Q252,162 262,174 L262,194 Z"/>
+              <path d="M294,194 L294,174 Q304,162 314,174 L314,194 Z"/>
+              <path d="M336,194 L336,174 Q346,162 356,174 L356,194 Z"/>
+              <path d="M388,194 L388,174 Q398,162 408,174 L408,194 Z"/>
+            </g>
+
+            <!-- 3rd Storey Jharokha Bays -->
+            <g fill="url(#palaceBody)" stroke="#6e2e2b" stroke-width="1.2">
+              <path d="M168,205 Q192,176 216,205 L216,248 L168,248 Z"/>
+              <rect x="216" y="198" width="218" height="50"/>
+              <path d="M434,205 Q458,176 482,205 L482,248 L434,248 Z"/>
+            </g>
+            <!-- 3rd Storey Windows -->
+            <g fill="url(#archWindow)">
+              <path d="M182,242 L182,218 Q192,206 202,218 L202,242 Z"/>
+              <path d="M236,242 L236,216 Q248,204 260,216 L260,242 Z"/>
+              <path d="M286,242 L286,216 Q298,204 310,216 L310,242 Z"/>
+              <path d="M338,242 L338,216 Q350,204 362,216 L362,242 Z"/>
+              <path d="M388,242 L388,216 Q400,204 412,216 L412,242 Z"/>
+              <path d="M448,242 L448,218 Q458,206 468,218 L468,242 Z"/>
+            </g>
+
+            <!-- 2nd Storey Full Width -->
+            <g fill="url(#palaceBody)" stroke="#6e2e2b" stroke-width="1.2">
+              <path d="M118,255 Q140,228 162,255 L162,308 L118,308 Z"/>
+              <rect x="162" y="248" width="328" height="60"/>
+              <path d="M490,255 Q512,228 534,255 L534,308 L490,308 Z"/>
+            </g>
+            <!-- 2nd Storey Windows -->
+            <g fill="url(#archWindow)">
+              <path d="M130,302 L130,274 Q140,262 150,274 L150,302 Z"/>
+              <path d="M180,302 L180,272 Q192,260 204,272 L204,302 Z"/>
+              <path d="M234,302 L234,272 Q246,260 258,272 L258,302 Z"/>
+              <path d="M286,302 L286,272 Q298,260 310,272 L310,302 Z"/>
+              <path d="M338,302 L338,272 Q350,260 362,272 L362,302 Z"/>
+              <path d="M390,302 L390,272 Q402,260 414,272 L414,302 Z"/>
+              <path d="M442,302 L442,272 Q454,260 466,272 L466,302 Z"/>
+              <path d="M502,302 L502,274 Q512,262 522,274 L522,302 Z"/>
+            </g>
+
+            <!-- Ground Colonnade Base -->
+            <rect x="95" y="308" width="445" height="72" fill="url(#palaceDark)" stroke="#521d20" stroke-width="1.2"/>
+            <g fill="#2b0f13">
+              <path d="M122,380 L122,340 Q136,324 150,340 L150,380 Z"/>
+              <path d="M174,380 L174,340 Q188,324 202,340 L202,380 Z"/>
+              <path d="M226,380 L226,340 Q240,324 254,340 L254,380 Z"/>
+              <path d="M278,380 L278,340 Q292,324 306,340 L306,380 Z"/>
+              <path d="M330,380 L330,340 Q344,324 358,340 L358,380 Z"/>
+              <path d="M382,380 L382,340 Q396,324 410,340 L410,380 Z"/>
+              <path d="M434,380 L434,340 Q448,324 462,340 L462,380 Z"/>
+              <path d="M486,380 L486,340 Q500,324 514,340 L514,380 Z"/>
+            </g>
+
+            <!-- Subtle Horizontal Cornice Mouldings -->
+            <g stroke="#f7d69e" stroke-opacity="0.45" stroke-width="1">
+              <line x1="225" y1="198" x2="425" y2="198"/>
+              <line x1="168" y1="248" x2="482" y2="248"/>
+              <line x1="118" y1="308" x2="534" y2="308"/>
+            </g>
+          </svg>
+          <a href="#/places" class="hero-badge-pill" data-open-name="Hawa Mahal">
+            <span class="num">01</span> Hawa Mahal <span>↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4 STAT SUMMARY CARDS -->
+      <div class="kpi-grid reveal" id="kpi-grid"></div>
+
+      <!-- BENTO SECTION: PLACES SHORTLIST + MINI ITINERARY -->
+      <div class="bento-row reveal">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Places to explore</h3>
+              <p>A shortlist for your first visit.</p>
+            </div>
+            <a class="link-arrow" href="#/places">View all →</a>
+          </div>
+          <div class="filter-bar left" id="home-place-pills"></div>
+          <div class="shortlist-table">
+            <div class="sl-head">
+              <span>PLACE</span>
+              <span>AREA</span>
+              <span>ENTRY</span>
+              <span></span>
+            </div>
+            <div id="home-shortlist"></div>
+          </div>
+        </div>
+
+        <div class="panel itinerary-panel">
+          <div class="itin-badge">⇄</div>
+          <div class="eyebrow">MINI ITINERARY</div>
+          <h3>A day in Jaipur</h3>
+          <p class="muted-italic">Three stops, from morning to sunset.</p>
+
+          <div class="itin-steps">
+            <div class="itin-card" data-open-name="Hawa Mahal">
+              <div class="itin-ico rose">🏛</div>
+              <div>
+                <div class="itin-time">MORNING</div>
+                <strong>Hawa Mahal</strong>
+              </div>
+              <span class="itin-arr">↗</span>
+            </div>
+
+            <div class="itin-card" data-open-name="Johri Bazaar">
+              <div class="itin-ico gold">🛍</div>
+              <div>
+                <div class="itin-time">AFTERNOON</div>
+                <strong>Johri Bazaar</strong>
+              </div>
+              <span class="itin-arr">↗</span>
+            </div>
+
+            <div class="itin-card" data-open-name="Nahargarh Sunset Point">
+              <div class="itin-ico sage">☀</div>
+              <div>
+                <div class="itin-time">AT SUNSET</div>
+                <strong>Nahargarh Sunset Point</strong>
+              </div>
+              <span class="itin-arr">↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED CRAFTS STRIP -->
+      <div class="panel reveal" style="margin-top: 24px;">
+        <div class="panel-head">
+          <div>
+            <h3>Artisanal crafts</h3>
+            <p>Direct from Jaipur’s workshops—pottery, block prints, mojris, and kundan.</p>
+          </div>
+          <a class="link-arrow" href="#/shop">Open catalog →</a>
+        </div>
+        <div class="h-scroll" id="featured-crafts"></div>
+      </div>
+    </main>
+
+    <!-- EXPLORE JAIPUR (ALL 41 PLACES) -->
+    <section id="places" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">✦ ARCHITECTURAL &amp; CULTURAL DIRECTORY</div>
+          <h1 class="page-title">Explore Jaipur</h1>
+          <p class="page-sub">Filter by entry type and click any landmark for details, nearby stays, and dining.</p>
+        </div>
+      </div>
+      <div class="filter-bar left" id="place-pills"></div>
+      <div class="toolbar left"><input id="place-search" placeholder="Filter monuments, gardens, rooftops…"></div>
+      <div class="cards-grid" id="place-grid"></div>
+      <p class="foot-note">
+        Composite Ticket covers Amber Palace, Hawa Mahal, Jantar Mantar, Nahargarh Fort, Albert Hall, Sisodia Rani Bagh, Vidyadhar Bagh, and Isarlat.
+      </p>
+    </section>
+
+    <!-- SHOP CRAFTS (ALL 20 PRODUCTS) -->
+    <section id="shop" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">✦ THE ARTISANAL STORE</div>
+          <h1 class="page-title">Shop Crafts</h1>
+          <p class="page-sub">Filter by craft discipline or by the historic bazaar where each piece originates.</p>
+        </div>
+        <button class="btn outline magnetic" id="bulk-quote-btn">Bulk &amp; Wedding Inquiries</button>
+      </div>
+      <div class="filter-bar left" id="shop-pills"></div>
+      <div class="toolbar left">
+        <input id="shop-search" placeholder="Search crafts…">
+        <select id="shop-market"></select>
+      </div>
+      <div class="cards-grid" id="shop-grid"></div>
+    </section>
+
+    <!-- BAZAAR GUIDE (ALL 16 MARKETS) -->
+    <section id="markets" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">✦ BAZAAR DIRECTORY</div>
+          <h1 class="page-title">Bazaar Guide</h1>
+          <p class="page-sub">Negotiable Old City street markets, certified state emporiums, and design showrooms.</p>
+        </div>
+      </div>
+      <div id="markets-list"></div>
+    </section>
+
+    <!-- PLACES TO STAY (ALL 28 HOTELS) -->
+    <section id="stay" class="page">
+      <div class="page-intro">
+        <div>
+          <div class="eyebrow">✦ ACCOMMODATION GUIDE</div>
+          <h1 class="page-title">Places to Stay</h1>
+          <p class="page-sub">Indicative nightly tariffs for two adults, organized by neighborhood and tier.</p>
+        </div>
+      </div>
+      <div class="filter-bar left" id="hotel-pills"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Neighborhood</th><th>Property</th><th>Category</th><th>Tariff / Night</th><th>Highlights</th></tr></thead>
+          <tbody id="hotel-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Jaipur Mart / A Pink City guide</span>
+      <span>Demo store · No real payments · Prices and times are indicative</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Drawers, Modals & Toast -->
+<div id="veil"></div>
+
+<aside id="cart-drawer" class="drawer" aria-label="Shopping Bag">
+  <div class="drawer-head"><h3>Shopping Bag</h3><button id="cart-close" aria-label="Close bag">×</button></div>
+  <div class="drawer-body" id="cart-items"></div>
+  <div class="drawer-foot">
+    <div id="cart-totals"></div>
+    <div class="pin-box">
+      <label for="pincode">Delivery Pincode:</label>
+      <input id="pincode" maxlength="6" placeholder="302001">
+    </div>
+    <div id="delivery-est" class="est-note" style="display:none"></div>
+    <button class="btn cream magnetic" id="checkout-btn" style="width:100%;margin-top:14px">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<aside id="wish-drawer" class="drawer" aria-label="Saved Crafts">
+  <div class="drawer-head"><h3>Wishlist</h3><button id="wish-close" aria-label="Close wishlist">×</button></div>
+  <div class="drawer-body" id="wish-items"></div>
+</aside>
+
+<div id="detail-view"></div>
+<div id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
